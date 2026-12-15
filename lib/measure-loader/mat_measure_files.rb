@@ -107,7 +107,7 @@ module Measures
             begin
               measure_files[:elms] << JSON.parse(file[:contents], max_nesting: 1000)
             rescue StandardError
-              raise MeasureLoadingInvalidPackageException.new("Unable to parse json file #{basename}")
+              raise MeasureLoadingInvalidPackageException.new("Unable to parse json file #{file[:basename]}")
             end
           when '.html'
             raise MeasureLoadingInvalidPackageException.new("Multiple HumanReadable docs found in same folder") unless measure_files[:human_readable].nil?
@@ -116,7 +116,7 @@ module Measures
             begin
               doc = Nokogiri::XML(file[:contents]) { |config| config.noblanks }
             rescue StandardError
-              raise MeasureLoadingInvalidPackageException.new("Unable to parse xml file #{basename}")
+              raise MeasureLoadingInvalidPackageException.new("Unable to parse xml file #{file[:basename]}")
             end
             if doc.root.name == 'QualityMeasureDocument'
               raise MeasureLoadingInvalidPackageException.new("Multiple QualityMeasureDocuments found in same folder") unless measure_files[:hqmf_xml].nil?
