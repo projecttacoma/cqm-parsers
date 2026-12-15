@@ -37,7 +37,6 @@
   "medication_allergy":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:playingMaterial/cda:code/@code"},
   "medication_intolerance":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:playingMaterial/cda:code/@code"},
   "physical_exam":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
-  "physical_exam":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
   "physical_exam_ordered":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
   "physical_exam_performed":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
   "physical_exam_recommended":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
@@ -84,7 +83,6 @@
   "preference_provider":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
   "preference_patient":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
   "system_characteristic":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:code/@code"},
-  "provider_characteristic":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:code/@code"},
   "provider_characteristic":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:code/@code"},
   "transfer_from":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:code/@code"},
   "transfer_to":{"oid_xpath":"cda:act/cda:sourceOf/cda:observation/cda:participant/cda:roleParticipant/cda:code/@code"}
