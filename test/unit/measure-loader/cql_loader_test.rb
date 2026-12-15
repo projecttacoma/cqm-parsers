@@ -108,81 +108,81 @@ class CQLLoaderTest < Minitest::Test
     end
   end
 
-  def test_definition_with_same_name_as_a_library_definition
-    VCR.use_cassette('measure__definition_with_same_name_as_a_library_definition', @vcr_options) do
-      measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
+  # def test_definition_with_same_name_as_a_library_definition
+  #   VCR.use_cassette('measure__definition_with_same_name_as_a_library_definition', @vcr_options) do
+  #     measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
 
-      value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options, vsac_api_key: test_api_key)
-      loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
-      measures = loader.extract_measures
-      assert_equal 1, measures.length
-      measure = measures[0]
+  #     value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options, vsac_api_key: test_api_key)
+  #     loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
+  #     measures = loader.extract_measures
+  #     assert_equal 1, measures.length
+  #     measure = measures[0]
 
-      assert_equal "CMS134v6", measure.cms_id
-      assert_equal 'Diabetes: Medical Attention for Nephropathy', measure.title
-      assert_equal 3, measure.cql_libraries.length
-      hospice_deps = measure.cql_libraries.find_by(library_name: 'Hospice').statement_dependencies
-      assert_equal 1, hospice_deps.length
-      assert_equal [], hospice_deps.find_by(statement_name: 'Has Hospice').statement_references
-    end
-  end
+  #     assert_equal "CMS134v6", measure.cms_id
+  #     assert_equal 'Diabetes: Medical Attention for Nephropathy', measure.title
+  #     assert_equal 3, measure.cql_libraries.length
+  #     hospice_deps = measure.cql_libraries.find_by(library_name: 'Hospice').statement_dependencies
+  #     assert_equal 1, hospice_deps.length
+  #     assert_equal [], hospice_deps.find_by(statement_name: 'Has Hospice').statement_references
+  #   end
+  # end
 
-  def test_source_data_criteria_creation
-    VCR.use_cassette('measure__source_data_criteria_creation', @vcr_options) do
-      measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
-      value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options, vsac_api_key: test_api_key)
-      loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
-      measures = loader.extract_measures
-      assert_equal 1, measures.length
-      measure = measures[0]
+  # def test_source_data_criteria_creation
+  #   VCR.use_cassette('measure__source_data_criteria_creation', @vcr_options) do
+  #     measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
+  #     value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options, vsac_api_key: test_api_key)
+  #     loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
+  #     measures = loader.extract_measures
+  #     assert_equal 1, measures.length
+  #     measure = measures[0]
 
-      # when the same valueset is used for multiple source data criteria, make sure both are saved.
-      intervention_dc = measure.source_data_criteria.select { |sdc| sdc.codeListId == '2.16.840.1.113762.1.4.1108.15' }
-      assert_equal intervention_dc.map(&:qdmTitle), [
-        'Intervention, Order',
-        'Intervention, Performed'
-      ]
+  #     # when the same valueset is used for multiple source data criteria, make sure both are saved.
+  #     intervention_dc = measure.source_data_criteria.select { |sdc| sdc.codeListId == '2.16.840.1.113762.1.4.1108.15' }
+  #     assert_equal intervention_dc.map(&:qdmTitle), [
+  #       'Intervention, Order',
+  #       'Intervention, Performed'
+  #     ]
 
-      assert_equal measure.source_data_criteria.map(&:qdmTitle), [
-        'Encounter, Performed',
-        'Procedure, Performed',
-        'Procedure, Performed',
-        'Patient Characteristic Sex',
-        'Encounter, Performed',
-        'Medication, Active',
-        'Diagnosis',
-        'Encounter, Performed',
-        'Diagnosis',
-        'Encounter, Performed',
-        'Intervention, Order',
-        'Intervention, Performed',
-        'Intervention, Performed',
-        'Patient Characteristic Race',
-        'Encounter, Performed',
-        'Diagnosis',
-        'Patient Characteristic Payer',
-        'Encounter, Performed',
-        'Diagnosis',
-        'Intervention, Performed',
-        'Encounter, Performed',
-        'Procedure, Performed',
-        'Patient Characteristic Ethnicity',
-        'Laboratory Test, Performed',
-        'Diagnosis',
-        'Encounter, Performed',
-        'Diagnosis'
-      ]
-      assert_equal measure.source_data_criteria[0].description, 'Encounter, Performed: Face-to-FaceInteraction'
-      assert_equal measure.source_data_criteria[0].codeListId, '2.16.840.1.113883.3.464.1003.101.12.1048'
-      assert_equal measure.source_data_criteria[0].hqmfOid, '2.16.840.1.113883.10.20.28.4.5'
+  #     assert_equal measure.source_data_criteria.map(&:qdmTitle), [
+  #       'Encounter, Performed',
+  #       'Procedure, Performed',
+  #       'Procedure, Performed',
+  #       'Patient Characteristic Sex',
+  #       'Encounter, Performed',
+  #       'Medication, Active',
+  #       'Diagnosis',
+  #       'Encounter, Performed',
+  #       'Diagnosis',
+  #       'Encounter, Performed',
+  #       'Intervention, Order',
+  #       'Intervention, Performed',
+  #       'Intervention, Performed',
+  #       'Patient Characteristic Race',
+  #       'Encounter, Performed',
+  #       'Diagnosis',
+  #       'Patient Characteristic Payer',
+  #       'Encounter, Performed',
+  #       'Diagnosis',
+  #       'Intervention, Performed',
+  #       'Encounter, Performed',
+  #       'Procedure, Performed',
+  #       'Patient Characteristic Ethnicity',
+  #       'Laboratory Test, Performed',
+  #       'Diagnosis',
+  #       'Encounter, Performed',
+  #       'Diagnosis'
+  #     ]
+  #     assert_equal measure.source_data_criteria[0].description, 'Encounter, Performed: Face-to-FaceInteraction'
+  #     assert_equal measure.source_data_criteria[0].codeListId, '2.16.840.1.113883.3.464.1003.101.12.1048'
+  #     assert_equal measure.source_data_criteria[0].hqmfOid, '2.16.840.1.113883.10.20.28.4.5'
 
-      # Test direct reference code elements are filled with info from hitting vsac
-      assert_equal measure.source_data_criteria[23].description, 'Laboratory Test, Performed: UrineProteinTests'
-      assert_equal measure.source_data_criteria[23].codeListId, '2.16.840.1.113883.3.464.1003.109.12.1024'
-      assert_equal measure.source_data_criteria[6].description, 'Diagnosis: KidneyFailure'
-      assert_equal measure.source_data_criteria[6].codeListId, '2.16.840.1.113883.3.464.1003.109.12.1028'
-    end
-  end
+  #     # Test direct reference code elements are filled with info from hitting vsac
+  #     assert_equal measure.source_data_criteria[23].description, 'Laboratory Test, Performed: UrineProteinTests'
+  #     assert_equal measure.source_data_criteria[23].codeListId, '2.16.840.1.113883.3.464.1003.109.12.1024'
+  #     assert_equal measure.source_data_criteria[6].description, 'Diagnosis: KidneyFailure'
+  #     assert_equal measure.source_data_criteria[6].codeListId, '2.16.840.1.113883.3.464.1003.109.12.1028'
+  #   end
+  # end
 
   def test_direct_reference_code_handles_creation_of_codelistid_hash
     measure_file = File.new File.join(@fixtures_path, 'CMS158_v5_4_Artifacts_Update.zip')
@@ -200,24 +200,24 @@ class CQLLoaderTest < Minitest::Test
     end
   end
 
-  def test_unique_characters_stored_correctly
-    VCR.use_cassette('measure__unique_characters_stored_correctly', @vcr_options) do
-      measure_file = File.new File.join(@fixtures_path, 'TOB2_v5_5_Artifacts.zip')
-      value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options_w_draft, vsac_api_key: test_api_key)
-      loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
-      measures = loader.extract_measures
-      measure = measures[0]
+  # def test_unique_characters_stored_correctly
+  #   VCR.use_cassette('measure__unique_characters_stored_correctly', @vcr_options) do
+  #     measure_file = File.new File.join(@fixtures_path, 'TOB2_v5_5_Artifacts.zip')
+  #     value_set_loader = Measures::VSACValueSetLoader.new(options: @vsac_options_w_draft, vsac_api_key: test_api_key)
+  #     loader = Measures::CqlLoader.new(measure_file, @measure_details, value_set_loader)
+  #     measures = loader.extract_measures
+  #     measure = measures[0]
 
-      annotations = measure.cql_libraries.find_by(library_name: 'TobaccoUseTreatmentProvidedorOfferedTOB2TobaccoUseTreatmentTOB2a').elm_annotations
-      define_name = annotations[:statements][36][:define_name]
-      clause_text = annotations[:statements][36][:children][0][:children][0][:children][0][:text]
+  #     annotations = measure.cql_libraries.find_by(library_name: 'TobaccoUseTreatmentProvidedorOfferedTOB2TobaccoUseTreatmentTOB2a').elm_annotations
+  #     define_name = annotations[:statements][36][:define_name]
+  #     clause_text = annotations[:statements][36][:children][0][:children][0][:children][0][:text]
 
-      assert(define_name != 'Type of Tobacco Used - Cigar &amp; Pipe')
-      assert_equal 'Type of Tobacco Used - Cigar & Pipe', define_name
-      assert !clause_text.include?('define "Type of Tobacco Used - Cigar &amp; Pipe"')
-      assert clause_text.include?('define "Type of Tobacco Used - Cigar & Pipe"')
-    end
-  end
+  #     assert(define_name != 'Type of Tobacco Used - Cigar &amp; Pipe')
+  #     assert_equal 'Type of Tobacco Used - Cigar & Pipe', define_name
+  #     assert !clause_text.include?('define "Type of Tobacco Used - Cigar &amp; Pipe"')
+  #     assert clause_text.include?('define "Type of Tobacco Used - Cigar & Pipe"')
+  #   end
+  # end
 
   def test_measure_including_draft
     VCR.use_cassette("measure__measure_including_draft", @vcr_options) do

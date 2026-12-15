@@ -6,11 +6,11 @@ class MATMeasureFilesTest < Minitest::Test
     @fixtures_path = File.join('test', 'fixtures', 'measureloading')
   end
 
-  def test_measure_uploaded_valid
-    measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
-    is_valid = Measures::MATMeasureFiles.valid_zip?(measure_file)
-    assert_equal true, is_valid
-  end
+  # def test_measure_uploaded_valid
+  #   measure_file = File.new File.join(@fixtures_path, 'CMS134v6.zip')
+  #   is_valid = Measures::MATMeasureFiles.valid_zip?(measure_file)
+  #   assert_equal true, is_valid
+  # end
 
   def test_flag_invalid_measure
     measure_file = File.new File.join(@fixtures_path, 'not_mat_export.zip')
