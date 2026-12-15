@@ -11,6 +11,7 @@ group :development, :test do
   gem 'bundler-audit'
   gem 'rubocop', '~> 0.63.0', require: false
   gem 'byebug'
+  gem 'csv'
   gem 'pry'
   gem 'pry-nav'
 end
